@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew & Bliss Coffee Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(to right, 
+                #231611 0%,      /* Darker brown */
+                #3C2A21 30%,     /* Dark coffee brown */
+                #664C36 60%,     /* Original brown */
+                #FFD3AC 100%     /* Light peachy color */
+            );
+            min-height: 100vh;
+            color: #2c1810;
+        }
+
+        .container {
+            max-width: 100%;  /* Take full width of viewport */
+            padding: 20px 0;  /* Remove horizontal padding */
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;  /* Increased space after header */
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 10px 40px 0; /* Reduced top padding */
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 15px;
+            padding-left: 20px;
+            padding-right: 340px;
+            margin-top: 0;  /* Remove extra top space */
+            text-align: right; /* Right align the content */
+            width: 100%;       /* Take full width */
+            align-items: flex-end; /* Right align items horizontally */
+        }
+
+        h1 {
+            text-align: right;
+            font-size: 3.2rem;  /* Reduced title size */
+            color: #ffffff;  /* Changed to white color */
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            margin-right: 30px; /* Shift left 3 steps */
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            text-align: right;
+            color: #FFD3AC;
+            font-size: 1.8rem;
+            margin-top: 0;
+            font-style: italic;
+            margin-bottom: 15px;
+            margin-right: 62px; /* +30px for 3 more steps left */
+            display: inline-block; /* Place next to button */
+            vertical-align: middle;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-categories-wrapper {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;  /* Changed to space-evenly */
+            gap: 20px;
+            width: 98%;  /* Slightly less than full width */
+            margin: 30px auto;
+            padding: 0 10px;
+        }
+
+        .menu-item {
+            flex: 0 1 180px;  /* Changed from flex: 1 */
+            min-width: 160px;
+            max-width: 180px;
+            background: rgba(255, 255, 255, 0.95);
+            /* Keep existing border */
+            border: 2px solid white;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .item-image {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .item-info {
+            padding: 12px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;  /* Changed to column */
+            align-items: center;
+            gap: 8px;  /* Space between elements */
+        }
+
+        .item-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2c1810;
+            font-family: 'Georgia', serif;
+            margin-bottom: 4px;
+        }
+
+        .item-price {
+            font-size: 1.2rem;
+            color: #8B4513;
+            font-weight: 900;
+            font-family: 'Georgia', serif;
+            margin-bottom: 8px;
+        }
+
+        /* Update order button with refined orange shades */
+        .order-button {
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Georgia', serif;
+            padding: 15px 35px;
+            background: linear-gradient(45deg, #FF8C00 0%, #FF6A00 100%);
+            color: #ffffff;
+            border: 2px solid #CC6A00;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0; /* Align vertically with subtitle */
+            margin-right: 130px; /* +30px for 3 more steps left */
+            transition: all 0.3s ease;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+            border-radius: 8px;
+            align-self: auto; /* Use flow for inline alignment */
+            display: inline-block; /* Place next to subtitle */
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .order-button:hover {
+            background: linear-gradient(45deg, #FF6A00 0%, #FF8C00 100%);
+            border-color: #FFA733;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Add subtle hover effect */
+        .menu-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .categories-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            gap: 12px;                    /* Slightly reduced gap */
+            padding: 25px 40px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .category-box {
+            background: #2c1810;
+            padding: 8px 6px;            /* Reduced padding */
+            border-radius: 3px;
+            text-align: center;
+            width: 100%;
+            min-width: 75px;            /* Narrower width */
+            max-width: none;
+            height: 85px;               /* Shorter height */
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: 1px solid #FFD3AC;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin: 0;
+        }
+
+        /* Keep text styles the same */
+        .category-box h3 {
+            color: #ffffff;
+            margin-bottom: 4px;          /* Reduced margin */
+            font-size: 1rem;            /* Larger font size */
+            font-weight: 700;           /* Bolder font */
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            line-height: 1;
+            text-transform: uppercase;   /* Make text uppercase */
+        }
+
+        .category-box p {
+            color: #ffffff;
+            font-size: 0.7rem;          /* Slightly larger subtitle */
+            font-style: italic;
+            opacity: 0.9;
+            letter-spacing: 0.3px;
+            line-height: 1;
+        }
+
+        .category-box:hover {
+            background: #3C2A21;
+            border-color: #FFB732;
+        }
+
+        /* Add these new styles */
+        .cart-section {
+            background: rgba(44, 24, 16, 0.9);
+            margin: 20px 40px;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #FFD3AC;
+            position: relative;
+        }
+
+        /* Remove the before/after B logos */
+        .cart-section::before, .cart-section::after {
+            display: none;
+        }
+
+        .cart-title {
+            color: #ffffff;
+            font-size: 1.8rem; /* Slightly smaller title */
+            margin-bottom: 25px; /* Reduced margin */
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            width: 100%;         /* Ensure full width */
+            padding: 0 20px;     /* Add some padding */
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 2px solid #FFD3AC;
+            position: relative;
+        }
+
+        .total-text {
+            color: #ffffff;
+            font-size: 1.3rem; /* Slightly smaller font */
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .total-amount {
+            color: #ffffff;  /* White */
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Update cart item styles to revert to original layout */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #FFD3AC;
+            position: relative;
+            margin-bottom: 12px;
+            height: auto; /* Remove fixed height */
+        }
+
+        .cart-item-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column; /* Change back to column layout */
+            gap: 12px; /* Add gap between elements */
+            align-items: center;
+        }
+
+        .cart-item-name {
+            font-size: 1.2rem;
+            white-space: normal; /* Allow text to wrap */
+            text-align: center;
+            width: 100%;
+        }
+
+        .cart-item-name::before {
+            content: '☕';
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Update quantity controls */
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(44, 24, 16, 0.8);
+            padding: 8px 15px;
+            border-radius: 25px;
+            border: 1px solid #FFD3AC;
+            margin: 5px 0; /* Add vertical margins */
+        }
+
+        .quantity-btn {
+            background: #8B4513;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .quantity-display {
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: bold;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .cart-item-price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Update cart section spacing */
+        .cart-section {
+            margin: 20px 40px;
+            padding: 20px;
+        }
+
+        .cart-title {
+            margin-bottom: 25px;
+        }
+
+        /* Update Add to Cart button to show both icon and text */
+        .add-to-cart-btn {
+            background: linear-gradient(90deg, #4A2617 0%, #8B4513 100%);  /* Changed to coffee brown colors */
+            color: #FFD3AC;  /* Changed text color to light peach */
+            border: 2px solid #FFB732;  /* Added gold border */
+            padding: 10px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+            min-width: 140px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            text-transform: none;
+            letter-spacing: 0.5px;
+            margin-top: 8px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: linear-gradient(90deg, #8B4513 0%, #4A2617 100%);
+            border-color: #FFA500;  /* Changed border color on hover */
+            color: #FFD3AC;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .add-to-cart-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Update item controls container */
+        .item-controls {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 0;
+        }
+
+        /* New quote styles */
+        .quote-container {
+            position: absolute;
+            top: 60px;  /* Move a little down */
+            right: 20px;
+            max-width: 300px;
+            background: linear-gradient(135deg, 
+                #6F4E37 0%,
+                #3B2F2F 100%
+            );
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid #CC8A00;  /* Subtler border */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            transform: rotate(4deg); /* refined tilt */
+            transform-origin: top right;
+        }
+
+        .quote-text {
+            color: #E6D5C0;  /* Darker cream */
+            font-size: 1.2rem;
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+        }
+
+        .quote-highlight {
+            color: #D4A017;  /* Darker gold */
+            font-weight: bold;
+            text-shadow: 0 0 4px rgba(212, 160, 23, 0.2);
+        }
+
+        .quote-separator {
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #CC8A00, transparent);
+            margin: 10px auto;
+            box-shadow: 0 0 4px rgba(204, 138, 0, 0.25);
+        }
+
+        .brand-logo {
+            position: absolute;
+            top: 50%;
+            right: 40px;
+            transform: translateY(-50%);
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            padding: 15px;
+            border: 3px solid #FFB732;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2),
+                        0 0 20px rgba(255, 183, 50, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Minimal, borderless logo at top-left */
+        .brand-logo-left {
+            position: absolute;
+            top: 24px;
+            left: 140px;
+            width: 300px;
+            height: 300px;
+            pointer-events: none;
+        }
+
+        .brand-logo-left svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+        }
+
+        /* Update header content margin to account for smaller image */
+        .header-content {
+            margin-top: 0; /* Remove extra top space */
+            /* ...keep other existing header-content styles... */
+        }
+
+        /* Remove all these style blocks */
+        .cover-section,
+        .cover-title,
+        .cover-subtitle,
+        .cover-button,
+        .scroll-indicator,
+        @keyframes bounce
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="brand-logo-left" aria-hidden="true">
+            <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coffee logo">
+                <defs>
+                    <linearGradient id="cupBodyMini" x1="0" x2="1" y1="0" y2="1">
+                        <stop offset="0%" stop-color="#2B1E15"/>
+                        <stop offset="100%" stop-color="#4A3526"/>
+                    </linearGradient>
+                    <linearGradient id="foamMini" x1="0" x2="0" y1="0" y2="1">
+                        <stop offset="0%" stop-color="#FAEFD9"/>
+                        <stop offset="100%" stop-color="#E6D1A9"/>
+                    </linearGradient>
+                    <linearGradient id="rimMini" x1="0" x2="1" y1="0" y2="0">
+                        <stop offset="0%" stop-color="#C89252"/>
+                        <stop offset="100%" stop-color="#9E6A2E"/>
+                    </linearGradient>
+                    <linearGradient id="steamMini" x1="0" x2="0" y1="1" y2="0">
+                        <stop offset="0%" stop-color="#C0874A" stop-opacity="0"/>
+                        <stop offset="100%" stop-color="#FFF7E8" stop-opacity="0.85"/>
+                    </linearGradient>
+                    <!-- Cup side shading overlay -->
+                    <linearGradient id="cupShadeMini" x1="0" x2="1" y1="0" y2="0">
+                        <stop offset="0%" stop-color="#000" stop-opacity="0.25"/>
+                        <stop offset="60%" stop-color="#000" stop-opacity="0.06"/>
+                        <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+                    </linearGradient>
+                    <!-- Small logo badge gradient -->
+                    <radialGradient id="logoBadge" cx="50%" cy="50%" r="60%">
+                        <stop offset="0%" stop-color="#3C2A21"/>
+                        <stop offset="100%" stop-color="#2B1E15"/>
+                    </radialGradient>
+                </defs>
+                <!-- Shadow -->
+                <ellipse cx="160" cy="270" rx="110" ry="16" fill="#000" opacity="0.10"/>
+                <!-- Tilted rounded cup (no box, no border) -->
+                <g transform="translate(0,32) rotate(-8 160 180)">
+                    <!-- Slight edge bend (subtle) -->
+                    <path d="M86 150 C 86 132, 234 132, 234 150 S 238 168, 222 186 208 206, 234 204 C 234 222, 86 222, 86 204 S 112 206, 100 186 82 168, 86 150 Z" fill="url(#cupBodyMini)"/>
+                    <!-- Cup shading overlay -->
+                    <path d="M86 150 C 86 132, 234 132, 234 150 S 238 168, 222 186 208 206, 234 204 C 234 222, 86 222, 86 204 S 112 206, 100 186 82 168, 86 150 Z" fill="url(#cupShadeMini)"/>
+                    <ellipse cx="160" cy="150" rx="70" ry="14" fill="url(#foamMini)"/>
+                    <path d="M86 150 C 86 138, 234 138, 234 150" fill="none" stroke="url(#rimMini)" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+                </g>
+                <!-- Steam -->
+                <path d="M138 64c0 24-22 24-22 48" stroke="url(#steamMini)" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <path d="M170 56c0 28-26 28-26 56" stroke="url(#steamMini)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.9"/>
+                
+                <!-- Coffee beans near lower-left of cup -->
+                <g transform="translate(112,232) rotate(-10)">
+                    <ellipse cx="0" cy="0" rx="9" ry="5.5" fill="#5A3018"/>
+                    <path d="M-9 0c4.5 0 4.5 0 9 0" stroke="#2E160B" stroke-width="1.6" fill="none"/>
+                </g>
+                <g transform="translate(96,242) rotate(14)">
+                    <ellipse cx="0" cy="0" rx="7.5" ry="4.5" fill="#5A3018"/>
+                    <path d="M-7.5 0c3.8 0 3.8 0 7.5 0" stroke="#2E160B" stroke-width="1.4" fill="none"/>
+                </g>
+                <g transform="translate(130,244) rotate(-6)">
+                    <ellipse cx="0" cy="0" rx="6.5" ry="4" fill="#5A3018"/>
+                    <path d="M-6.5 0c3.2 0 3.2 0 6.5 0" stroke="#2E160B" stroke-width="1.2" fill="none"/>
+                </g>
+            </svg>
+        </div>
+        <header>
+            <div class="header-content">
+                <h1>Brew & Bliss</h1>
+                <p class="subtitle">Premium Coffee Experience</p>
+                <button class="order-button" onclick="alert('Order system coming soon! Call us at (555) 123-BREW')">
+                    ORDER NOW
+                </button>
+            </div>
+        </header>
+
+        <!-- Add this right after the header-content div -->
+        <div class="quote-container">
+            <p class="quote-text">
+                "Life is like our coffee - <span class="quote-highlight">rich, bold, and full of magical moments</span>"
+            </p>
+            <div class="quote-separator"></div>
+            <p class="quote-text">
+                ☕ Premium blends at <span class="quote-highlight">special prices</span>
+            </p>
+        </div>
+
+        <div class="categories-container">
+            <div class="category-box">
+                <h3>Premium</h3>
+                <p>Exclusive Blends</p>
+            </div>
+            <div class="category-box">
+                <h3>Coffee</h3>
+                <p>Classic Brews</p>
+            </div>
+            <div class="category-box">
+                <h3>Non-Coffee</h3>
+                <p>Tea & More</p>
+            </div>
+            <div class="category-box">
+                <h3>Signature</h3>
+                <p>House Specials</p>
+            </div>
+            <div class="category-box">
+                <h3>Iced Coffee</h3>
+                <p>Chilled Delights</p>
+            </div>
+            <div class="category-box">
+                <h3>Espresso</h3>
+                <p>Pure Shots</p>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <div class="menu-categories-wrapper">
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=300&h=300&fit=crop" alt="Iced Coffee" class="item-image">
+                    <div class="item-info">
+                        <div class="item-name">Iced Coffee</div>
+                        <div class="item-price">₹180</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1610632380989-680fe40816c6?w=300&h=300&fit=crop" alt="Hot Coffee" class="item-image">
+                    <div class="item-info">
+                        <div class="item-name">Hot Coffee</div>
+                        <div class="item-price">₹120</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1580661869408-55ab23f2ca6e?w=300&h=300&fit=crop" alt="Americano" class="item-image">
+                    <div class="item-info">
+                        <div class="item-name">Americano</div>
+                        <div class="item-price">₹160</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1621221814631-e8bfdabd5ca4?w=300&h=300&fit=crop" alt="Dalgona Coffee" class="item-image">
+                    <div class="item-info">
+                        <div class="item-name">Dalgona Coffee</div>
+                        <div class="item-price">₹250</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1585494156145-1c60a4fe952b?w=300&h=300&fit=crop" alt="Breve" class="item-image">
+                    <div class="item-info">
+                        <div class="item-name">Breve</div>
+                        <div class="item-price">₹240</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="coffee-decorations">
+            <div class="coffee-bean"></div>
+            <div class="coffee-bean"></div>
+            <div class="coffee-bean"></div>
+            <div class="coffee-bean"></div>
+        </div>
+
+        <div class="cart-section">
+            <h2 class="cart-title">Your Cart</h2>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be added here dynamically -->
+            </div>
+            <div class="cart-total">
+                <span class="total-text">Total:</span>
+                <span class="total-amount" id="cartTotal">₹0</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Add some interactive functionality
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+
+        // Order button functionality
+        document.querySelector('.order-button').addEventListener('click', function() {
+            this.innerHTML = 'Processing...';
+            setTimeout(() => {
+                this.innerHTML = 'Order Now';
+                alert('Welcome to Brew & Bliss! \n\nCall us at (555) 123-BREW to place your order, or visit us in store for the full experience!');
+            }, 1000);
+        });
+
+        let cart = [];
+        let total = 0;
+
+        function updateQuantity(name, delta) {
+            const item = cart.find(i => i.name === name);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.name !== name);
+                }
+                recalculateTotal();
+                updateCartDisplay();
+            }
+        }
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            recalculateTotal();
+            updateCartDisplay();
+        }
+
+        function recalculateTotal() {
+            total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            // Update the cart item template in updateCartDisplay function
+            cartItems.innerHTML = cart.map(item => `
+                <div class
+                    </div>
+                </div>
+            `).join('');
+            
+            cartTotal.textContent = `₹${total}`;
+        }
+
+        // Update menu items to include quantity controls and Add to Cart button
+        document.querySelectorAll('.item-info').forEach(item => {
+            const name = item.querySelector('.item-name').textContent;
+            const price = parseInt(item.querySelector('.item-price').textContent.replace('₹', ''));
+            
+            const controls = document.createElement('div');
+            controls.className = 'item-controls';
+            
+            const addButton = document.createElement('button');
+            addButton.className = 'add-to-cart-btn';
+            addButton.textContent = 'Add to Cart'; // Ensure three words, single line
+            addButton.title = 'Add to Cart';
+            addButton.onclick = () => addToCart(name, price);
+            
+            controls.appendChild(addButton);
+            item.appendChild(controls);
+        });
+    </script>
+</body>
+</html>
